@@ -1,10 +1,10 @@
 {
-  "lastRun": "2026-12-02T10:48:38.066Z",
+  "lastRun": "2026-12-03T15:03:08.418Z",
   "report": [
-    "Google News (ES): 22 leídos, 2 relevantes",
-    "Google News (ES): 8 leídos, 2 relevantes",
-    "Google News (EN): 28 leídos, 4 relevantes",
-    "Google News (EN): 12 leídos, 0 relevantes",
+    "Google News (ES): ERROR 429 en https://news.google.com/rss/search?q=BTS%20K-pop%20concierto%20gira%20when%3A7d&hl=es-419&gl=CO&ceid=CO:es-419",
+    "Google News (ES): ERROR 429 en https://news.google.com/rss/search?q=BTS%20K-pop%20%C3%A1lbum%20lanzamiento%20when%3A7d&hl=es-419&gl=CO&ceid=CO:es-419",
+    "Google News (EN): 29 leídos, 6 relevantes",
+    "Google News (EN): 16 leídos, 1 relevantes",
     "BANGTANTV (YouTube): 15 leídos, 15 relevantes",
     "HYBE LABELS (YouTube): 15 leídos, 5 relevantes"
   ]
