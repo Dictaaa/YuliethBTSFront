@@ -107,53 +107,6 @@
     ]
   },
   {
-    "id": "1808005214",
-    "title": "Echo",
-    "year": 2025,
-    "artist": "Jin",
-    "type": "solo",
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/35/34/90353434-7681-fbf0-e425-8f0252f401d7/198704436611_Cover.jpg/600x600bb.jpg",
-    "link": "https://music.apple.com/us/album/echo/1808005214?uo=4",
-    "songs": [
-      "Don’t Say You Love Me",
-      "Nothing Without Your Love",
-      "Loser",
-      "Rope It",
-      "With the Clouds",
-      "Background"
-    ],
-    "tracks": [
-      {
-        "name": "Don’t Say You Love Me",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/39/f1/9a39f147-533d-a5f3-2138-6b69c3db2a0f/mzaf_17512144094401549216.plus.aac.p.m4a"
-      },
-      {
-        "name": "Nothing Without Your Love",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/a0/ec/94a0ec7a-d32c-ec2a-ac8c-7b15e9d67c30/mzaf_3847605430288243231.plus.aac.p.m4a"
-      },
-      {
-        "name": "Loser",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/5e/e3/6a5ee333-b33a-5910-3886-5276c982acd2/mzaf_563658894841708185.plus.aac.p.m4a"
-      },
-      {
-        "name": "Rope It",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/79/1a/97791a17-8fa8-d456-9a22-5864a3156141/mzaf_9757030439088024371.plus.aac.p.m4a"
-      },
-      {
-        "name": "With the Clouds",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/d7/e4/50d7e4cf-c80a-6a88-d7a7-ac74f0dccf94/mzaf_10367465527226395097.plus.aac.p.m4a"
-      },
-      {
-        "name": "Background",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/e1/a4/a1e1a4f3-c2d8-9eaf-cd7d-9dd7f60b4855/mzaf_16049331198487744650.plus.aac.p.m4a"
-      },
-      {
-        "name": "To Me, Today",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/09/68/5809680a-5b2d-b749-108f-4650e59f2d23/mzaf_16079975733741161535.plus.aac.p.m4a"
-      }
-    ]
-  },
-  {
     "id": "1814690899",
     "title": "Don't Say You Love Me (Instrumental)",
     "year": 2025,
@@ -186,85 +139,6 @@
       {
         "name": "MONA LISA",
         "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/d4/f6/3cd4f6f7-467c-6e30-9097-ba7240e8fdac/mzaf_5581632862236790046.plus.aac.p.m4a"
-      }
-    ]
-  },
-  {
-    "id": "1746211160",
-    "title": "Come back to me",
-    "year": 2024,
-    "artist": "RM",
-    "type": "solo",
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/61/86/be61864a-b1f0-fc14-baf6-da06bd849982/196922938252_Cover.jpg/600x600bb.jpg",
-    "link": "https://music.apple.com/us/album/come-back-to-me-single/1746211160?uo=4",
-    "songs": [
-      "Come back to me"
-    ],
-    "tracks": [
-      {
-        "name": "Come back to me",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/32/53/e9/3253e980-d133-7bc2-8031-6e784cd58077/mzaf_14038470581247519730.plus.aac.p.m4a"
-      }
-    ]
-  },
-  {
-    "id": "1772351320",
-    "title": "Happy",
-    "year": 2024,
-    "artist": "Jin",
-    "type": "solo",
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c5/21/a1/c521a133-2a4d-05da-205f-19093c53cd55/198704169175_Cover.jpg/600x600bb.jpg",
-    "link": "https://music.apple.com/us/album/happy-ep/1772351320?uo=4",
-    "songs": [
-      "Running Wild",
-      "I’ll Be There",
-      "Another Level",
-      "Falling",
-      "Heart on the Window",
-      "I will come to you"
-    ],
-    "tracks": [
-      {
-        "name": "Running Wild",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/89/ba/d789bae8-5816-a1fd-02fc-6fd59daccdd8/mzaf_14836625345638693244.plus.aac.p.m4a"
-      },
-      {
-        "name": "I’ll Be There",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/8e/d1/1b8ed164-63df-4044-f547-df23db498e3a/mzaf_18140908137343568253.plus.aac.p.m4a"
-      },
-      {
-        "name": "Another Level",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/e7/d7/b8e7d7c9-f918-bc6f-c507-3a8e6568a41d/mzaf_13669720663295057668.plus.aac.p.m4a"
-      },
-      {
-        "name": "Falling",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/93/c5/1b93c57c-58c4-a7ed-187a-85e9842538a3/mzaf_18241812166351879.plus.aac.p.m4a"
-      },
-      {
-        "name": "Heart on the Window",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/d2/02/9ad20204-ae39-24e0-abbc-025130a37fb6/mzaf_15406415144384172207.plus.aac.p.m4a"
-      },
-      {
-        "name": "I will come to you",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/6c/7d/b56c7d5c-0a0b-323a-bcd7-e759364655e3/mzaf_7864676014762738164.plus.aac.p.m4a"
-      }
-    ]
-  },
-  {
-    "id": "1772993909",
-    "title": "Super Tuna",
-    "year": 2024,
-    "artist": "Jin",
-    "type": "solo",
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/34/67/dd/3467ddf5-e4d7-3b57-023a-76640c863a5b/198704128257_Cover.jpg/600x600bb.jpg",
-    "link": "https://music.apple.com/us/album/super-tuna-single/1772993909?uo=4",
-    "songs": [
-      "Super Tuna"
-    ],
-    "tracks": [
-      {
-        "name": "Super Tuna",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/37/6f/67376f7f-5508-3bf4-ca54-97c5ead4b32b/mzaf_17010867394368247476.plus.aac.p.m4a"
       }
     ]
   },
@@ -854,24 +728,6 @@
     ]
   },
   {
-    "id": "1649563458",
-    "title": "The Astronaut",
-    "year": 2022,
-    "artist": "Jin",
-    "type": "solo",
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/1b/38/ea/1b38eacd-158d-5040-8887-2786d2a641bc/192641874338_Cover.jpg/600x600bb.jpg",
-    "link": "https://music.apple.com/us/album/the-astronaut-single/1649563458?uo=4",
-    "songs": [
-      "The Astronaut"
-    ],
-    "tracks": [
-      {
-        "name": "The Astronaut",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/85/56/718556fe-8956-a04b-b73e-d227ec80cb78/mzaf_12151686291934304644.plus.aac.p.m4a"
-      }
-    ]
-  },
-  {
     "id": "1631361992",
     "title": "MORE",
     "year": 2022,
@@ -890,24 +746,6 @@
     ]
   },
   {
-    "id": "1607612139",
-    "title": "Stay Alive (Prod. by SUGA of BTS)",
-    "year": 2022,
-    "artist": "Jung Kook",
-    "type": "solo",
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a5/53/10/a5531066-ae03-fe5d-fdef-a2a26467dbbc/192641935671_Cover.jpg/600x600bb.jpg",
-    "link": "https://music.apple.com/us/album/stay-alive-prod-by-suga-of-bts-single/1607612139?uo=4",
-    "songs": [
-      "Stay Alive (Prod. SUGA of BTS)"
-    ],
-    "tracks": [
-      {
-        "name": "Stay Alive (Prod. SUGA of BTS)",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/5e/6e/175e6ed7-0b7a-3bd1-1fb9-59dbdd7adc82/mzaf_3001441741718237612.plus.aac.p.m4a"
-      }
-    ]
-  },
-  {
     "id": "1693711059",
     "title": "My You",
     "year": 2022,
@@ -922,6 +760,24 @@
       {
         "name": "My You",
         "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/a7/71/d0a77161-645e-0053-20a9-989122f9a009/mzaf_6481535517899733179.plus.aac.p.m4a"
+      }
+    ]
+  },
+  {
+    "id": "1607612139",
+    "title": "Stay Alive (Prod. by SUGA of BTS)",
+    "year": 2022,
+    "artist": "Jung Kook",
+    "type": "solo",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a5/53/10/a5531066-ae03-fe5d-fdef-a2a26467dbbc/192641935671_Cover.jpg/600x600bb.jpg",
+    "link": "https://music.apple.com/us/album/stay-alive-prod-by-suga-of-bts-single/1607612139?uo=4",
+    "songs": [
+      "Stay Alive (Prod. SUGA of BTS)"
+    ],
+    "tracks": [
+      {
+        "name": "Stay Alive (Prod. SUGA of BTS)",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/5e/6e/175e6ed7-0b7a-3bd1-1fb9-59dbdd7adc82/mzaf_3001441741718237612.plus.aac.p.m4a"
       }
     ]
   },
@@ -1599,6 +1455,69 @@
     ]
   },
   {
+    "id": "1598660934",
+    "title": "Love Yourself 轉 'Tear'",
+    "year": 2018,
+    "artist": "BTS",
+    "type": "grupo",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/02/c5/18/02c518f5-ac06-3321-622e-08d9429fd968/192562556672_Cover.jpg/600x600bb.jpg",
+    "link": "https://music.apple.com/us/album/love-yourself-%E8%BD%89-tear/1598660934?uo=4",
+    "songs": [
+      "Intro: Singularity",
+      "FAKE LOVE",
+      "The Truth Untold (feat. Steve Aoki)",
+      "134340",
+      "Paradise",
+      "Love Maze"
+    ],
+    "tracks": [
+      {
+        "name": "Intro: Singularity",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2a/bc/66/2abc6668-9a54-3de6-116a-49eaf702f035/mzaf_7495097123915590317.plus.aac.p.m4a"
+      },
+      {
+        "name": "FAKE LOVE",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/6f/0f/836f0f3c-fb8d-a70e-5e77-5c87e2d37d62/mzaf_1406277017641177283.plus.aac.p.m4a"
+      },
+      {
+        "name": "The Truth Untold (feat. Steve Aoki)",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/e1/50/6ce150d8-a105-838d-3f86-21d5f2a50937/mzaf_8421542929061328568.plus.aac.p.m4a"
+      },
+      {
+        "name": "134340",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/f3/b6/2af3b687-d3c0-9a57-53f0-9feea9a92813/mzaf_15515595851221632751.plus.aac.p.m4a"
+      },
+      {
+        "name": "Paradise",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/83/f1/8883f19f-e540-a14f-50cd-b5339a9ae7e6/mzaf_15216353108462468497.plus.aac.p.m4a"
+      },
+      {
+        "name": "Love Maze",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/aa/08/0eaa081a-b849-09fd-4f4f-da4890764d1f/mzaf_12782472910331827457.plus.aac.p.m4a"
+      },
+      {
+        "name": "Magic Shop",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ee/bd/e9/eebde92b-7dab-f7db-6265-dc29e9f68950/mzaf_4979074391432120238.plus.aac.p.m4a"
+      },
+      {
+        "name": "Airplane, Pt. 2",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/7e/fa/507efa5b-943b-ee55-2b0b-0bbd0b3ffa37/mzaf_10992149443715774583.plus.aac.p.m4a"
+      },
+      {
+        "name": "Anpanman",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/72/48/ee/7248eeb3-4e2f-adac-b6b4-076504e0ae47/mzaf_3884610033608278839.plus.aac.p.m4a"
+      },
+      {
+        "name": "So What",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/0c/39/3e0c398a-de64-3150-b7b3-0df3bc895512/mzaf_7116938354523677918.plus.aac.p.m4a"
+      },
+      {
+        "name": "Outro: Tear",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/8a/e2/248ae2ba-9d0d-e7be-010f-2ddc841c1f3d/mzaf_17334954288628427276.plus.aac.p.m4a"
+      }
+    ]
+  },
+  {
     "id": "1598730614",
     "title": "Love Yourself 結 'Answer'",
     "year": 2018,
@@ -1718,69 +1637,6 @@
       {
         "name": "Answer : Love Myself",
         "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/4f/fa/064ffaa2-6208-1204-ca19-10588948e2be/mzaf_15305902773500286171.plus.aac.p.m4a"
-      }
-    ]
-  },
-  {
-    "id": "1598660934",
-    "title": "Love Yourself 轉 'Tear'",
-    "year": 2018,
-    "artist": "BTS",
-    "type": "grupo",
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/02/c5/18/02c518f5-ac06-3321-622e-08d9429fd968/192562556672_Cover.jpg/600x600bb.jpg",
-    "link": "https://music.apple.com/us/album/love-yourself-%E8%BD%89-tear/1598660934?uo=4",
-    "songs": [
-      "Intro: Singularity",
-      "FAKE LOVE",
-      "The Truth Untold (feat. Steve Aoki)",
-      "134340",
-      "Paradise",
-      "Love Maze"
-    ],
-    "tracks": [
-      {
-        "name": "Intro: Singularity",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2a/bc/66/2abc6668-9a54-3de6-116a-49eaf702f035/mzaf_7495097123915590317.plus.aac.p.m4a"
-      },
-      {
-        "name": "FAKE LOVE",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/6f/0f/836f0f3c-fb8d-a70e-5e77-5c87e2d37d62/mzaf_1406277017641177283.plus.aac.p.m4a"
-      },
-      {
-        "name": "The Truth Untold (feat. Steve Aoki)",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/e1/50/6ce150d8-a105-838d-3f86-21d5f2a50937/mzaf_8421542929061328568.plus.aac.p.m4a"
-      },
-      {
-        "name": "134340",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/f3/b6/2af3b687-d3c0-9a57-53f0-9feea9a92813/mzaf_15515595851221632751.plus.aac.p.m4a"
-      },
-      {
-        "name": "Paradise",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/83/f1/8883f19f-e540-a14f-50cd-b5339a9ae7e6/mzaf_15216353108462468497.plus.aac.p.m4a"
-      },
-      {
-        "name": "Love Maze",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/aa/08/0eaa081a-b849-09fd-4f4f-da4890764d1f/mzaf_12782472910331827457.plus.aac.p.m4a"
-      },
-      {
-        "name": "Magic Shop",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ee/bd/e9/eebde92b-7dab-f7db-6265-dc29e9f68950/mzaf_4979074391432120238.plus.aac.p.m4a"
-      },
-      {
-        "name": "Airplane, Pt. 2",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/7e/fa/507efa5b-943b-ee55-2b0b-0bbd0b3ffa37/mzaf_10992149443715774583.plus.aac.p.m4a"
-      },
-      {
-        "name": "Anpanman",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/72/48/ee/7248eeb3-4e2f-adac-b6b4-076504e0ae47/mzaf_3884610033608278839.plus.aac.p.m4a"
-      },
-      {
-        "name": "So What",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/0c/39/3e0c398a-de64-3150-b7b3-0df3bc895512/mzaf_7116938354523677918.plus.aac.p.m4a"
-      },
-      {
-        "name": "Outro: Tear",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/8a/e2/248ae2ba-9d0d-e7be-010f-2ddc841c1f3d/mzaf_17334954288628427276.plus.aac.p.m4a"
       }
     ]
   },
@@ -2405,34 +2261,6 @@
     ]
   },
   {
-    "id": "1062227026",
-    "title": "I NEED U -Japanese Ver.- (通常盤)",
-    "year": 2015,
-    "artist": "BTS",
-    "type": "grupo",
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cb/ee/c7/cbeec7d7-dd83-d495-8056-d7eca11cce71/PCCA_04300_itunes.png/600x600bb.jpg",
-    "link": "https://music.apple.com/us/album/i-need-u-japanese-ver-%E9%80%9A%E5%B8%B8%E7%9B%A4-single/1062227026?uo=4",
-    "songs": [
-      "I Need U (Japanese Ver.) [Japanese Ver.]",
-      "Dope - Chou Yabee! - (Japanese Ver.) [Japanese Ver.]",
-      "Funtan Syounendan (Japanese Ver.) [Japanese Ver.]"
-    ],
-    "tracks": [
-      {
-        "name": "I Need U (Japanese Ver.) [Japanese Ver.]",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/19/b1/6119b163-cd7b-bff0-63dd-2bccc211c555/mzaf_16318703511625400132.plus.aac.p.m4a"
-      },
-      {
-        "name": "Dope - Chou Yabee! - (Japanese Ver.) [Japanese Ver.]",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/5e/6d/1b5e6d11-2c8f-2e0a-5012-27accf4057cb/mzaf_7125369823145305036.plus.aac.p.m4a"
-      },
-      {
-        "name": "Funtan Syounendan (Japanese Ver.) [Japanese Ver.]",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/14/8c/d4148c2a-2c3f-d415-ebac-8b9a19e885cf/mzaf_16902050396487276049.plus.aac.p.m4a"
-      }
-    ]
-  },
-  {
     "id": "1001417810",
     "title": "FOR YOU",
     "year": 2015,
@@ -2457,6 +2285,34 @@
       {
         "name": "Let Me Know(Japanese Ver.) [Japanese Ver.]",
         "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/8c/0d/5a8c0dd0-932a-0829-cf40-13dd3252cd18/mzaf_14776331292848908910.plus.aac.p.m4a"
+      }
+    ]
+  },
+  {
+    "id": "1062227026",
+    "title": "I NEED U -Japanese Ver.- (通常盤)",
+    "year": 2015,
+    "artist": "BTS",
+    "type": "grupo",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cb/ee/c7/cbeec7d7-dd83-d495-8056-d7eca11cce71/PCCA_04300_itunes.png/600x600bb.jpg",
+    "link": "https://music.apple.com/us/album/i-need-u-japanese-ver-%E9%80%9A%E5%B8%B8%E7%9B%A4-single/1062227026?uo=4",
+    "songs": [
+      "I Need U (Japanese Ver.) [Japanese Ver.]",
+      "Dope - Chou Yabee! - (Japanese Ver.) [Japanese Ver.]",
+      "Funtan Syounendan (Japanese Ver.) [Japanese Ver.]"
+    ],
+    "tracks": [
+      {
+        "name": "I Need U (Japanese Ver.) [Japanese Ver.]",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/19/b1/6119b163-cd7b-bff0-63dd-2bccc211c555/mzaf_16318703511625400132.plus.aac.p.m4a"
+      },
+      {
+        "name": "Dope - Chou Yabee! - (Japanese Ver.) [Japanese Ver.]",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/5e/6d/1b5e6d11-2c8f-2e0a-5012-27accf4057cb/mzaf_7125369823145305036.plus.aac.p.m4a"
+      },
+      {
+        "name": "Funtan Syounendan (Japanese Ver.) [Japanese Ver.]",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/14/8c/d4148c2a-2c3f-d415-ebac-8b9a19e885cf/mzaf_16902050396487276049.plus.aac.p.m4a"
       }
     ]
   },
@@ -2666,34 +2522,6 @@
     ]
   },
   {
-    "id": "896924982",
-    "title": "BOY IN LUV -Japanese Ver.- Single",
-    "year": 2014,
-    "artist": "BTS",
-    "type": "grupo",
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/59/c0/e3/59c0e3aa-69f0-821d-f81c-029cf0ec9e00/PCCA_04068_itunes.png/600x600bb.jpg",
-    "link": "https://music.apple.com/us/album/boy-in-luv-japanese-ver-single/896924982?uo=4",
-    "songs": [
-      "Boy In Luv -Japanese Ver.- (Japanese Ver.)",
-      "N.O -Japanese Ver.- (Japanese Ver.)",
-      "Just One Day -Japanese Ver.- (Japanese Ver.)"
-    ],
-    "tracks": [
-      {
-        "name": "Boy In Luv -Japanese Ver.- (Japanese Ver.)",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/73/2f/1d/732f1dd6-9ee5-aca0-07ed-ffed567f78fc/mzaf_1992242610956729814.plus.aac.p.m4a"
-      },
-      {
-        "name": "N.O -Japanese Ver.- (Japanese Ver.)",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/e1/51/26/e1512686-ade4-2f90-0e3c-48db1b0c15e4/mzaf_12079470226651971972.plus.aac.p.m4a"
-      },
-      {
-        "name": "Just One Day -Japanese Ver.- (Japanese Ver.)",
-        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/3d/7b/d8/3d7bd8fe-b952-1952-a67b-f466216a12ef/mzaf_7903785847215515517.plus.aac.p.m4a"
-      }
-    ]
-  },
-  {
     "id": "939532822",
     "title": "Danger -Japanese Ver.- (通常盤)",
     "year": 2014,
@@ -2746,6 +2574,34 @@
       {
         "name": "Iine!",
         "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9f/cf/69/9fcf692f-d662-22fe-1244-2924c1fc761d/mzaf_12717196544523953956.plus.aac.p.m4a"
+      }
+    ]
+  },
+  {
+    "id": "896924982",
+    "title": "BOY IN LUV -Japanese Ver.- Single",
+    "year": 2014,
+    "artist": "BTS",
+    "type": "grupo",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/59/c0/e3/59c0e3aa-69f0-821d-f81c-029cf0ec9e00/PCCA_04068_itunes.png/600x600bb.jpg",
+    "link": "https://music.apple.com/us/album/boy-in-luv-japanese-ver-single/896924982?uo=4",
+    "songs": [
+      "Boy In Luv -Japanese Ver.- (Japanese Ver.)",
+      "N.O -Japanese Ver.- (Japanese Ver.)",
+      "Just One Day -Japanese Ver.- (Japanese Ver.)"
+    ],
+    "tracks": [
+      {
+        "name": "Boy In Luv -Japanese Ver.- (Japanese Ver.)",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/73/2f/1d/732f1dd6-9ee5-aca0-07ed-ffed567f78fc/mzaf_1992242610956729814.plus.aac.p.m4a"
+      },
+      {
+        "name": "N.O -Japanese Ver.- (Japanese Ver.)",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/e1/51/26/e1512686-ade4-2f90-0e3c-48db1b0c15e4/mzaf_12079470226651971972.plus.aac.p.m4a"
+      },
+      {
+        "name": "Just One Day -Japanese Ver.- (Japanese Ver.)",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/3d/7b/d8/3d7bd8fe-b952-1952-a67b-f466216a12ef/mzaf_7903785847215515517.plus.aac.p.m4a"
       }
     ]
   },
