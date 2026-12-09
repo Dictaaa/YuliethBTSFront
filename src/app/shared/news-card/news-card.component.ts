@@ -36,7 +36,12 @@ export class NewsCardComponent {
     const n = this._n();
     if (!n || n.category !== 'video') return '';
     try {
-      const id = new URL(n.sourceUrl).searchParams.get('v');
+      const url = new URL(n.sourceUrl);
+      // watch?v=ID, /shorts/ID, /embed/ID o youtu.be/ID
+      const id =
+        url.searchParams.get('v') ??
+        url.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{6,})/)?.[1] ??
+        (url.hostname === 'youtu.be' ? url.pathname.slice(1) : null);
       return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
     } catch {
       return '';
