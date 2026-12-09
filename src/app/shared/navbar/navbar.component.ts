@@ -1,5 +1,6 @@
 import { Component, HostListener, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { isChristmasSeason } from '../../core/utils/season';
 
 @Component({
   selector: 'app-navbar',
@@ -11,6 +12,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 export class NavbarComponent {
   open = signal(false);
   scrolled = signal(false);
+  /** Gorro navideño en el título, solo en temporada */
+  xmas = isChristmasSeason();
 
   links = [
     { path: '/', label: 'Inicio', exact: true },

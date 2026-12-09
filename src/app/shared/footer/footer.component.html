@@ -1,6 +1,9 @@
-<footer class="footer">
+<footer class="footer" [class.footer--xmas]="xmas">
   <div class="container">
     <p class="footer__korean">♪ 보라해 💜 사랑해 ♪</p>
+    @if (xmas) {
+      <p class="footer__xmas">🎄 메리 크리스마스 · ¡Feliz Navidad, mi amor! 🎁</p>
+    }
 
     <div class="footer__message">
       <p>

@@ -36,6 +36,27 @@
     }
   }
 
+  // Gorro navideño (solo en temporada): cae sobre la "S" de BTS
+  &__hat {
+    width: 30px;
+    height: 25px;
+    margin-left: -10px;
+    vertical-align: 10px;
+    transform: rotate(18deg);
+    transform-origin: 30% 90%;
+    filter: drop-shadow(0 2px 2px rgba($ink, 0.25));
+    animation: hat-bob 3s ease-in-out infinite;
+  }
+
+  @keyframes hat-bob {
+    0%, 100% { transform: rotate(18deg); }
+    50% { transform: rotate(10deg) translateY(-1px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__hat { animation: none; }
+  }
+
   &__burger {
     display: none;
     background: none;

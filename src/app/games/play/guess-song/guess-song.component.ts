@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, computed, inject, signal } from '@angular/core';
 import { take } from 'rxjs';
 import { MusicService } from '../../../core/services/music.service';
+import { ChristmasMusicService } from '../../../core/services/christmas-music.service';
 import { PlayerService } from '../../core/services/player.service';
 import { RIGHT, WRONG, fill, pick } from '../../core/utils/messages';
 import { shuffle } from '../../core/utils/shuffle';
@@ -61,11 +62,13 @@ export class GuessSongComponent implements OnInit, OnDestroy {
   canMore = computed(() => this.picked() === null && this.clue() < this.cfg.clips.length - 1);
 
   private audio = new Audio();
+  private xmasMusic = inject(ChristmasMusicService);
   private loadedUrl = '';
   private stopTimer?: ReturnType<typeof setTimeout>;
   private started = Date.now();
 
   ngOnInit() {
+    this.xmasMusic.pause(); // la música navideña de fondo no deja oír los fragmentos
     this.cfg = CFG[this.level] ?? CFG[1];
 
     this.music.albums$.pipe(take(1)).subscribe((albums) => {

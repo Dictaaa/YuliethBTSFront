@@ -2,26 +2,37 @@ import { Component, HostListener, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './shared/navbar/navbar.component';
 import { FooterComponent } from './shared/footer/footer.component';
+import { ChristmasFxComponent } from './shared/christmas/christmas-fx.component';
+import { ChristmasPlayerComponent } from './shared/christmas/christmas-player.component';
+import { isChristmasSeason } from './core/utils/season';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NavbarComponent, FooterComponent],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent, ChristmasFxComponent, ChristmasPlayerComponent],
   template: `
-    <div class="progress" [style.width.%]="progress()"></div>
+    <div class="progress" [class.progress--xmas]="xmas" [style.width.%]="progress()"></div>
 
-    <div class="floaties" aria-hidden="true">
-      @for (f of floaties; track $index) {
-        <span
-          [style.left.%]="f.left"
-          [style.font-size.px]="f.size"
-          [style.animation-delay.s]="f.delay"
-          [style.animation-duration.s]="f.duration"
-          [style.color]="f.color"
-          >{{ f.symbol }}</span
-        >
+    @if (xmas) {
+      <!-- Temporada navideña (1 dic - 6 ene). @defer: fuera de temporada este código ni se descarga -->
+      @defer {
+        <app-christmas-fx />
+        <app-christmas-player />
       }
-    </div>
+    } @else {
+      <div class="floaties" aria-hidden="true">
+        @for (f of floaties; track $index) {
+          <span
+            [style.left.%]="f.left"
+            [style.font-size.px]="f.size"
+            [style.animation-delay.s]="f.delay"
+            [style.animation-duration.s]="f.duration"
+            [style.color]="f.color"
+            >{{ f.symbol }}</span
+          >
+        }
+      </div>
+    }
 
     <app-navbar />
     <main class="main">
@@ -45,6 +56,9 @@ import { FooterComponent } from './shared/footer/footer.component';
         z-index: 100;
         background: linear-gradient(90deg, #6c3acd, #b69aef, #f0c6e9);
         transition: width 0.1s linear;
+      }
+      .progress--xmas {
+        background: repeating-linear-gradient(-45deg, #d62828 0 10px, #fff 10px 20px, #2d6a4f 20px 30px, #fff 30px 40px);
       }
       .floaties {
         position: fixed;
@@ -73,6 +87,7 @@ import { FooterComponent } from './shared/footer/footer.component';
 })
 export class AppComponent {
   progress = signal(0);
+  xmas = isChristmasSeason();
 
   private symbols = ['💜', '♪', '♫', '💜', '♬', '🎵'];
   private colors = ['#b69aef', '#f0c6e9', '#6c3acd', '#fff7ff'];

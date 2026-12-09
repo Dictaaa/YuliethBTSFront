@@ -2,6 +2,7 @@ import { Component, HostListener, OnDestroy, computed, inject, signal } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { MusicService } from '../../core/services/music.service';
+import { ChristmasMusicService } from '../../core/services/christmas-music.service';
 import { Album } from '../../core/data/music.data';
 
 type Filter = 'todos' | 'grupo' | 'solo';
@@ -16,6 +17,7 @@ type Filter = 'todos' | 'grupo' | 'solo';
 export class MusicComponent implements OnDestroy {
   private svc = inject(MusicService);
   private audio = new Audio();
+  private xmasMusic = inject(ChristmasMusicService);
 
   all = toSignal(this.svc.albums$, { initialValue: [] as Album[] });
   filter = signal<Filter>('todos');
@@ -43,6 +45,7 @@ export class MusicComponent implements OnDestroy {
 
   toggle(url: string) {
     if (this.playing() === url) return this.stop();
+    this.xmasMusic.pause(); // para no sonar encima de la música navideña de fondo
     this.audio.src = url;
     this.audio.play().then(() => this.playing.set(url)).catch(() => this.playing.set(null));
   }
