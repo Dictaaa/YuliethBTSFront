@@ -1,11 +1,11 @@
 {
-  "lastRun": "2026-12-11T05:51:11.081Z",
+  "lastRun": "2026-12-12T05:51:45.649Z",
   "report": [
-    "Google News (ES): 27 leídos, 7 relevantes",
-    "Google News (ES): 20 leídos, 1 relevantes",
-    "Google News (EN): 54 leídos, 20 relevantes",
-    "Google News (EN): 22 leídos, 8 relevantes",
-    "BANGTANTV (YouTube): 15 leídos, 15 relevantes",
-    "HYBE LABELS (YouTube): 15 leídos, 0 relevantes"
+    "Google News (ES): 32 leídos, 7 relevantes",
+    "Google News (ES): 21 leídos, 1 relevantes",
+    "Google News (EN): 59 leídos, 27 relevantes",
+    "Google News (EN): 26 leídos, 11 relevantes",
+    "BANGTANTV (YouTube): ERROR 503 en https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+    "HYBE LABELS (YouTube): ERROR 503 en https://www.youtube.com/feeds/videos.xml?channel_id=UC3IZKseVpdzPSBaWxBxundA"
   ]
 }
