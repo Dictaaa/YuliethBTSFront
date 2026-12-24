@@ -28,11 +28,11 @@
 
   &__panel {
     position: absolute;
-    top: 168px;
+    top: 205px; // debajo de la fila de cifras y botones del encabezado
     right: 1.2rem;
     width: 290px;
     z-index: 50;
-    max-height: calc(100% - 190px);
+    max-height: calc(100% - 225px);
     overflow-y: auto;
     border-radius: 22px;
     scrollbar-width: thin;
@@ -118,6 +118,8 @@
   }
 
   span { font-size: 1.2rem; }
+  b { font-weight: inherit; }
+  &__short { display: none; }
 }
 
 .wish-btn {
@@ -280,17 +282,43 @@
     }
   }
 
+  // Encabezado compacto: título + una sola fila de cifras y compartir, para que el mapa se vea
   .head {
-    padding: 0.9rem 0.8rem 2rem;
+    padding: 0.55rem 0.5rem 1rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 70%, transparent 100%);
+
+    &__kicker,
+    &__sub { display: none; }
+
+    h1 { margin: 0; font-size: 1.3rem; }
 
     &__stats {
-      gap: 0.4rem;
+      flex-wrap: nowrap;
+      gap: 0.3rem;
+      margin-top: 0.4rem;
 
-      app-stat-counter { min-width: 0; padding: 0.35rem 0.7rem; }
+      app-stat-counter {
+        flex: 0 1 auto;
+        min-width: 0;
+        padding: 0.2rem 0.5rem;
+        border-radius: 12px;
+        --stat-n: 1.05rem;
+        --stat-label: 0.62rem;
+      }
     }
   }
 
-  .share-btn { width: 100%; justify-content: center; max-width: 360px; }
+  .share-btn {
+    flex: 0 0 auto;
+    gap: 0.3rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+
+    span { font-size: 1rem; }
+    &__text { display: none; }
+    &__short { display: inline; }
+  }
   .wish-btn { display: none; } // en celular el encabezado ya va justo: el enlace está debajo del mapa
 
   .collection__grid {

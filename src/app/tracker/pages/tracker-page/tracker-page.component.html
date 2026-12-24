@@ -18,13 +18,13 @@
         <h1>BTS Christmas Tracker <span class="head__tree">🎄💜</span></h1>
         <p class="head__sub">A magical Christmas journey with BTS 💜</p>
         <div class="head__stats">
-          <app-stat-counter [value]="v.journeys.length" label="integrantes en el mapa" />
-          <app-stat-counter [value]="v.cityCount" label="ciudades registradas" />
+          <app-stat-counter [value]="v.journeys.length" [label]="mobile() ? 'integrantes' : 'integrantes en el mapa'" />
+          <app-stat-counter [value]="v.cityCount" [label]="mobile() ? 'ciudades' : 'ciudades registradas'" />
           @if (visits.count(); as n) {
-            <app-stat-counter [value]="n" label="fans ya visitaron esta experiencia" />
+            <app-stat-counter [value]="n" [label]="mobile() ? 'visitas ARMY' : 'fans ya visitaron esta experiencia'" />
           }
-          <button type="button" class="share-btn" (click)="openShare()">
-            <span>🎁</span> Compartir mi BTS Christmas
+          <button type="button" class="share-btn" (click)="openShare()" aria-label="Compartir mi BTS Christmas">
+            <span aria-hidden="true">🎁</span> <b class="share-btn__text">Compartir mi BTS Christmas</b><b class="share-btn__short">Compartir</b>
           </button>
           <a routerLink="/arbol-de-deseos" class="wish-btn">✨ Árbol de deseos</a>
         </div>

@@ -94,15 +94,16 @@ import { MemberBustComponent } from '../member-bust/member-bust.component';
 
       /* Celular: tira horizontal */
       @media (max-width: 900px) {
-        .panel { padding: 0.55rem 0.4rem; border-radius: 18px; }
+        .panel { padding: 0.35rem 0.3rem; border-radius: 16px; }
         .panel__title { display: none; }
         ul { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 0.2rem; }
         ul::-webkit-scrollbar { display: none; }
         li { scroll-snap-align: start; }
-        .item { flex-direction: column; gap: 0.2rem; width: 74px; padding: 0.3rem; text-align: center; }
-        .item__bust { width: 48px; }
+        .item { flex-direction: column; gap: 0.1rem; width: 64px; padding: 0.2rem; text-align: center; }
+        .item__bust { width: 38px; }
         .item__text { width: 100%; align-items: center; }
-        .item__text small { font-size: 0.65rem; }
+        .item__text b { font-size: 0.85rem; }
+        .item__text small { font-size: 0.62rem; }
         .item__date { display: none; } /* en la tira solo la ciudad; la fecha está en la tarjeta */
         .item__prev { display: none; }
       }

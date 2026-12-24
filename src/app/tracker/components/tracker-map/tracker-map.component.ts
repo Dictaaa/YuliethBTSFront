@@ -323,7 +323,39 @@ export class TrackerMapComponent implements AfterViewInit {
       left: insets.left + r + w * 0.55,
       right: insets.right + r + w * 0.55,
     };
-    return this.fit(b, room, id ? 0.25 : 0.08);
+    const v = this.fit(b, room, id ? 0.25 : 0.08);
+    return id ? v : this.keepRingsVisible(v, insets);
+  }
+
+  /**
+   * Vista general: desplaza (sin cambiar el zoom) para que los anillos de fotos queden
+   * dentro del área libre; si no caben, los centra. Evita que queden bajo la tira o el encabezado.
+   */
+  private keepRingsVisible(v: View, insets: MapInsets): View {
+    const w = this.markerW();
+    const sizes = new Map<string, number>();
+    for (const j of this.journeys()) sizes.set(j.latest.cityId, (sizes.get(j.latest.cityId) ?? 0) + 1);
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const j of this.journeys()) {
+      const n = sizes.get(j.latest.cityId) ?? 1;
+      const r = this.ringRadius(n);
+      const p = this.pt(j.latest.city);
+      const cx = p.x * v.s + v.tx, cy = p.y * v.s + v.ty;
+      x0 = Math.min(x0, cx - r - w * 0.55);
+      x1 = Math.max(x1, cx + r + w * 0.55);
+      y0 = Math.min(y0, cy - r * 0.9 - w * (n === 1 ? 1.3 : 0.6));
+      y1 = Math.max(y1, cy + r * 0.9 + w * 0.7 + 44);
+    }
+    if (!isFinite(x0)) return v;
+    const shift = (lo: number, hi: number, min: number, max: number) => {
+      if (hi - lo > max - min) return (min + max) / 2 - (lo + hi) / 2;
+      if (lo < min) return min - lo;
+      if (hi > max) return max - hi;
+      return 0;
+    };
+    const dx = shift(x0, x1, insets.left, this.W() - insets.right);
+    const dy = shift(y0, y1, insets.top, this.H() - insets.bottom);
+    return this.clamp({ s: v.s, tx: v.tx + dx, ty: v.ty + dy });
   }
 
   private grow(b: Bounds, minW: number, minH: number): Bounds {
@@ -349,8 +381,12 @@ export class TrackerMapComponent implements AfterViewInit {
     const W = this.W(), H = this.H();
     const mw = this.world().width * v.s, mh = this.world().height * v.s;
     const s = Math.min(this.maxS(), Math.max(this.minS(), v.s));
-    const fix = (t: number, size: number, view: number) =>
-      size <= view ? (view - size) / 2 : Math.min(view * 0.35, Math.max(view * 0.65 - size, t));
+    // Margen de movimiento: nunca se deja más del 35 % de la pantalla vacío por un lado
+    // (si el mapa cabe entero, puede moverse un poco para dejar ver las fotos)
+    const fix = (t: number, size: number, view: number) => {
+      const mid = (view - size) / 2;
+      return Math.min(Math.max(view * 0.35, mid), Math.max(Math.min(view * 0.65 - size, mid), t));
+    };
     return { s, tx: fix(v.tx, mw, W), ty: fix(v.ty, mh, H) };
   }
 

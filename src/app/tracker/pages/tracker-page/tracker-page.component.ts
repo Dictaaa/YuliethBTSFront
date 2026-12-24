@@ -53,7 +53,7 @@ export class TrackerPageComponent implements OnInit {
   /** Espacio de paneles encima del mapa, para que el encuadre no quede tapado */
   insets = computed<MapInsets>(() => {
     const card = this.cardOpen();
-    if (this.mobile()) return { top: 150, right: 0, bottom: card ? Math.round(innerHeight * 0.5) : 190, left: 0 };
+    if (this.mobile()) return { top: 95, right: 0, bottom: card ? Math.round(innerHeight * 0.5) : 165, left: 0 };
     return { top: 150, right: 330, bottom: 20, left: card ? 400 : 20 };
   });
 

@@ -25,11 +25,11 @@ import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, 
       }
       .n {
         font-family: 'Fredoka', sans-serif;
-        font-size: 1.6rem;
+        font-size: var(--stat-n, 1.6rem);
         line-height: 1.1;
         color: #8b6fd6;
       }
-      .label { font-size: 0.74rem; color: #7a7298; text-align: center; }
+      .label { font-size: var(--stat-label, 0.74rem); color: #7a7298; text-align: center; white-space: nowrap; }
     `,
   ],
 })
