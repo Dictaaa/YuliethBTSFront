@@ -1,0 +1,129 @@
+<svg class="tree" [attr.viewBox]="'0 0 ' + box.w + ' ' + box.h" role="group" aria-label="Árbol de deseos ARMY">
+  <defs>
+    <linearGradient id="wt-needle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d4734" />
+      <stop offset="0.32" stop-color="#2c664b" />
+      <stop offset="0.78" stop-color="#3b825f" />
+      <stop offset="1" stop-color="#2b6448" />
+    </linearGradient>
+    <linearGradient id="wt-volume" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b2318" stop-opacity="0.42" />
+      <stop offset="0.3" stop-color="#0b2318" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.07" />
+      <stop offset="0.72" stop-color="#0b2318" stop-opacity="0" />
+      <stop offset="1" stop-color="#0b2318" stop-opacity="0.48" />
+    </linearGradient>
+    <linearGradient id="wt-trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a2f20" />
+      <stop offset="0.5" stop-color="#7a5136" />
+      <stop offset="1" stop-color="#3f281b" />
+    </linearGradient>
+    <radialGradient id="wt-star" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fff6c9" />
+      <stop offset="0.45" stop-color="#f4c94f" />
+      <stop offset="1" stop-color="#cf901c" />
+    </radialGradient>
+    <radialGradient id="wt-glow">
+      <stop offset="0" stop-color="#ffe7a1" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#ffe7a1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="wt-ground" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.7" stop-color="#f1ecfa" />
+      <stop offset="1" stop-color="#f1ecfa" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wt-cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8912f" />
+      <stop offset="0.5" stop-color="#f3dc8c" />
+      <stop offset="1" stop-color="#a47e22" />
+    </linearGradient>
+    <!-- la sombra de cada piso solo cae sobre el piso de abajo -->
+    @for (t of tiers; track t.d; let i = $index) {
+      <clipPath [attr.id]="'wt-clip-' + i"><path [attr.d]="t.d" /></clipPath>
+    }
+    @for (o of ornaments; track o.name; let i = $index) {
+      <radialGradient [attr.id]="'wt-orn-' + i" cx="0.34" cy="0.3" r="0.78">
+        <stop offset="0" [attr.stop-color]="o.light" />
+        <stop offset="0.45" [attr.stop-color]="o.base" />
+        <stop offset="1" [attr.stop-color]="o.dark" />
+      </radialGradient>
+    }
+  </defs>
+
+  <!-- suelo nevado y tronco -->
+  <ellipse cx="300" cy="790" rx="290" ry="46" fill="url(#wt-ground)" />
+  <rect x="268" y="700" width="64" height="96" rx="8" fill="url(#wt-trunk)" />
+
+  <!-- pisos de ramas: sombra del piso de arriba, ramas, volumen y nieve en las puntas -->
+  @for (t of tiers; track t.d; let first = $first; let i = $index) {
+    @if (!first) {
+      <g [attr.clip-path]="'url(#wt-clip-' + (i - 1) + ')'">
+        <path class="tier__shadow" [attr.d]="t.d" transform="translate(0 14)" />
+      </g>
+    }
+    <path [attr.d]="t.d" fill="url(#wt-needle)" />
+    <path [attr.d]="t.d" fill="url(#wt-volume)" />
+    @for (s of t.snow; track $index) {
+      <ellipse class="tier__snow" [attr.cx]="s.x" [attr.cy]="s.y" [attr.rx]="s.rx" [attr.ry]="s.rx * 0.42" />
+    }
+  }
+
+  <path class="needles needles--dark" [attr.d]="needlesDark" />
+  <path class="needles needles--light" [attr.d]="needlesLight" />
+
+  @for (g of garlands; track $index) {
+    <path class="garland" [attr.d]="g" />
+  }
+
+  @for (l of lights; track $index) {
+    <g class="light" [class.light--tw]="sway()" [style.animation-delay.s]="l.d">
+      <circle [attr.cx]="l.x" [attr.cy]="l.y" r="11" fill="url(#wt-glow)" />
+      <circle class="light__bulb" [attr.cx]="l.x" [attr.cy]="l.y" r="2.8" />
+    </g>
+  }
+
+  <!-- estrella -->
+  <circle cx="300" cy="78" r="62" fill="url(#wt-glow)" class="star__glow" />
+  <path class="star" [attr.d]="star" fill="url(#wt-star)" />
+  <path class="star__shine" [attr.d]="starShine" />
+
+  <!-- esferas de las ARMY -->
+  @for (o of placed(); track o.wish.id) {
+    <g
+      class="orn"
+      [class.orn--mine]="o.mine"
+      [class.orn--on]="selectedId() === o.wish.id"
+      [attr.transform]="'translate(' + o.x + ' ' + o.y + ')'"
+      role="button"
+      tabindex="0"
+      [attr.aria-label]="o.label"
+      (click)="pick.emit(o.wish)"
+      (keydown)="onKey($event, o.wish)"
+    >
+      <g
+        class="orn__sway"
+        [class.orn__sway--on]="sway()"
+        [style.transform-origin]="o.pivot"
+        [style.animation-delay.s]="o.delay"
+        [style.animation-duration.s]="o.duration"
+      >
+        <line class="orn__string" x1="0" [attr.y1]="o.r * -1.45" x2="0" [attr.y2]="o.r * -1" />
+        @if (o.mine) {
+          <circle class="orn__halo" [attr.r]="o.r * 1.4" />
+        }
+        @if (o.photo) {
+          <circle [attr.r]="o.r" [attr.fill]="'url(#wt-orn-' + o.wish.ornament + ')'" />
+          <image [attr.href]="o.photo" [attr.x]="o.img.x" [attr.y]="o.img.y" [attr.width]="o.img.size" [attr.height]="o.img.size" />
+        } @else {
+          <rect [attr.x]="o.r * -0.26" [attr.y]="o.r * -1.14" [attr.width]="o.r * 0.52" [attr.height]="o.r * 0.3" [attr.rx]="o.r * 0.06" fill="url(#wt-cap)" />
+          <circle [attr.r]="o.r" [attr.fill]="'url(#wt-orn-' + o.wish.ornament + ')'" />
+          <ellipse class="orn__shine" [attr.cx]="o.r * -0.34" [attr.cy]="o.r * -0.38" [attr.rx]="o.r * 0.26" [attr.ry]="o.r * 0.15" transform="rotate(-30)" />
+          <path class="orn__heart" [attr.transform]="'translate(0 ' + o.r * 0.08 + ') scale(' + o.r / 34 + ')'" d="M0 9 C -9 2 -11 -3 -8 -6.5 C -5.5 -9 -2 -8.5 0 -5.5 C 2 -8.5 5.5 -9 8 -6.5 C 11 -3 9 2 0 9 Z" />
+        }
+      </g>
+    </g>
+  }
+
+  <!-- los 7, delante del árbol -->
+  <image class="group" [attr.href]="group.src" [attr.x]="group.x" [attr.y]="group.y" [attr.width]="group.w" [attr.height]="group.h" />
+</svg>

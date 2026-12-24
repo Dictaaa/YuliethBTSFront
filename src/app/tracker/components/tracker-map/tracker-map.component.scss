@@ -1,0 +1,318 @@
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  background:
+    radial-gradient(1100px 650px at 75% 20%, rgba(214, 200, 245, 0.35), transparent 70%),
+    radial-gradient(900px 600px at 10% 90%, rgba(255, 214, 232, 0.25), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #faf8fe 60%, #f5f1fc 100%);
+
+  &:active { cursor: grabbing; }
+}
+
+// ---------- Mapa ----------
+.stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.svg { display: block; overflow: visible; }
+
+.graticule {
+  fill: none;
+  stroke: rgba(150, 130, 200, 0.1);
+  stroke-width: 0.7px;
+  vector-effect: non-scaling-stroke;
+}
+.land-glow {
+  fill: none;
+  stroke: rgba(180, 160, 230, 0.18);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.land {
+  stroke: #d3c6ec;
+  stroke-width: 0.8px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.borders {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 0.9px;
+  vector-effect: non-scaling-stroke;
+}
+
+.tour { cursor: pointer; }
+.tour__dot { fill: #a993dd; }
+.tour__halo { opacity: 0.5; }
+.hit { fill: transparent; }
+
+.next-route {
+  fill: none;
+  stroke: #e0a93f;
+  stroke-width: 1.4px;
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+  opacity: 0.75;
+  vector-effect: non-scaling-stroke;
+}
+.next-dot {
+  fill: rgba(224, 169, 63, 0.12);
+  stroke: #e0a93f;
+  stroke-width: 1.4px;
+  stroke-dasharray: 2 3;
+  vector-effect: non-scaling-stroke;
+}
+
+// Recorridos
+.route {
+  transition: opacity 0.4s;
+
+  path {
+    fill: none;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  &__glow { stroke: var(--c); stroke-width: 7px; opacity: 0.18; transition: stroke-width 0.4s, opacity 0.4s; }
+  &__line { stroke: color-mix(in srgb, var(--c) 80%, #5a3fa8); stroke-width: 1.8px; opacity: 0.9; }
+  &__flow { stroke: #fff; stroke-width: 1.6px; stroke-dasharray: 2 16; opacity: 0.95; }
+  &__spark { fill: color-mix(in srgb, var(--c) 70%, #5a3fa8); }
+
+  &--off { opacity: 0.15; }
+  &--on .route__glow { stroke-width: 12px; opacity: 0.32; }
+  &--on .route__line { stroke-width: 2.6px; }
+}
+.map--motion .route__flow { animation: flow 1.4s linear infinite; }
+
+@keyframes flow { to { stroke-dashoffset: -36; } }
+
+// Ciudades de los recorridos
+.city__ring { fill: #fff; stroke: #b6a3e3; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.city__dot { fill: #b6a3e3; }
+.city--latest {
+  .city__ring { stroke: #8b6fd6; stroke-width: 1.8px; }
+  .city__dot { fill: #8b6fd6; }
+}
+.city__pulse {
+  fill: rgba(139, 111, 214, 0.28);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.map--motion .city__pulse { animation: pulse 2.2s ease-out infinite; }
+
+@keyframes pulse {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+// ---------- Capas en pantalla ----------
+.leaders {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  line {
+    stroke-width: 1.2px;
+    stroke-dasharray: 2 4;
+    opacity: 0.7;
+    transition: opacity 0.4s;
+  }
+  .off { opacity: 0.12; }
+}
+
+.city-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  translate: -50% 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 12px;
+  color: #2b2345;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e3dcf3;
+  box-shadow: 0 6px 18px rgba(60, 40, 110, 0.08);
+  white-space: nowrap;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-align: center;
+
+  span { font-weight: 700; }
+  small { color: #7a7298; font-size: 0.7rem; }
+
+  &--latest { border-color: #cbbcef; }
+}
+
+// ---------- Marcadores ----------
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  translate: -50% -58%;
+  transition: opacity 0.4s, filter 0.4s;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible { outline: none; }
+  &:focus-visible .marker__name { outline: 2px solid #8b6fd6; }
+
+  // El zoom va en el interior: en el botón multiplicaría también su posición (translate3d)
+  &--on .marker__in { scale: 1.28; }
+  &--off { opacity: 0.35; filter: grayscale(0.6); }
+}
+
+.marker__in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: scale 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.marker__float, .marker__sway { display: block; width: 100%; }
+.marker__sway { transform-origin: 50% 90%; }
+
+.marker__name {
+  margin-top: -6px;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #2b2345;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, #fff);
+  box-shadow: 0 3px 10px rgba(60, 40, 110, 0.12);
+}
+
+.marker--on .marker__name {
+  color: #fff;
+  background: #8b6fd6;
+  border-color: #8b6fd6;
+}
+
+.map--motion {
+  .marker__in { animation: appear 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
+  .marker__float { animation: float 3.6s ease-in-out infinite alternate; }
+  .marker__sway { animation: sway 5s ease-in-out infinite alternate; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(26px) scale(0.35); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-7px); }
+}
+@keyframes sway {
+  from { transform: rotate(-4.5deg); }
+  to { transform: rotate(4.5deg); }
+}
+
+// ---------- Nieve ----------
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+
+  i {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180, 162, 228, 0.55) 40%, rgba(180, 162, 228, 0));
+    animation: snow linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes snow {
+  to { transform: translate3d(var(--drift, 0px), 105vh, 0); }
+}
+
+// ---------- Controles y chips ----------
+.controls {
+  position: absolute;
+  left: 1rem;
+  bottom: 5.5rem; // encima del botón flotante de música navideña
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  button {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid #e3dcf3;
+    color: #5b4a96;
+    font-size: 1.25rem;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 4px 12px rgba(60, 40, 110, 0.08);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+
+    &:hover { background: #f3effc; transform: translateY(-1px); }
+  }
+}
+
+.stop-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 46;
+  translate: -50% calc(-100% - 14px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.55rem 0.8rem;
+  border-radius: 14px;
+  color: #2b2345;
+  background: #fff;
+  border: 1px solid #e3dcf3;
+  box-shadow: 0 10px 24px rgba(60, 40, 110, 0.14);
+  white-space: nowrap;
+  font-size: 0.82rem;
+
+  small { color: #5d5580; }
+  .muted { color: #9a93b5; }
+}
+
+@media (max-width: 900px) {
+  .controls {
+    left: auto;
+    right: 0.75rem;
+    bottom: 196px; // encima de la tira de integrantes y del botón de música
+
+    button { width: 36px; height: 36px; }
+  }
+  .marker__name { font-size: 0.68rem; padding: 0.1rem 0.45rem; }
+  .city-label { font-size: 0.72rem; padding: 0.25rem 0.55rem; }
+  .snow i:nth-child(2n) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker, .marker__in { transition: none; }
+}

@@ -91,6 +91,16 @@
     }
   }
 
+  // Enlace al BTS Christmas Tracker (solo en temporada navideña)
+  &__links .nav__xmas {
+    margin-left: 0.4rem;
+    color: #fff;
+    background: linear-gradient(135deg, #1b4332, #2d6a4f);
+    box-shadow: 0 4px 14px rgba(27, 67, 50, 0.35);
+
+    &:hover, &.active { color: #fff; background: linear-gradient(135deg, #c1121f, #e63946); }
+  }
+
   &__links .nav__love {
     margin-left: 0.5rem;
     color: $cream;
@@ -163,6 +173,8 @@
       }
 
             .nav__game { margin: 0.5rem 0 0; text-align: center; }
+
+      .nav__xmas { margin: 0.5rem 0 0; text-align: center; color: #fff; &:hover, &.active { color: #fff; } }
     }
   }
 }

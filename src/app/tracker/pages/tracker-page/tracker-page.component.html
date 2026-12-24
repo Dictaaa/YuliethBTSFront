@@ -1,0 +1,130 @@
+<div class="page">
+  <section class="stage" aria-label="BTS Christmas Tracker">
+    @if (view(); as v) {
+      @if (world(); as w) {
+        <app-tracker-map
+          class="stage__map"
+          [view]="v"
+          [world]="w"
+          [selectedId]="selectedId()"
+          [insets]="insets()"
+          (memberClick)="select($event)"
+        />
+      }
+
+      <!-- Encabezado sobre el mapa -->
+      <header class="head">
+        <p class="head__kicker">🎄 Edición navideña 2026 · BTSpastelito</p>
+        <h1>BTS Christmas Tracker <span class="head__tree">🎄💜</span></h1>
+        <p class="head__sub">A magical Christmas journey with BTS 💜</p>
+        <div class="head__stats">
+          <app-stat-counter [value]="v.journeys.length" label="integrantes en el mapa" />
+          <app-stat-counter [value]="v.cityCount" label="ciudades registradas" />
+          @if (visits.count(); as n) {
+            <app-stat-counter [value]="n" label="fans ya visitaron esta experiencia" />
+          }
+          <button type="button" class="share-btn" (click)="openShare()">
+            <span>🎁</span> Compartir mi BTS Christmas
+          </button>
+          <a routerLink="/arbol-de-deseos" class="wish-btn">✨ Árbol de deseos</a>
+        </div>
+      </header>
+
+      <app-member-panel class="stage__panel" [journeys]="v.journeys" [selectedId]="selectedId()" (select)="select($event)" />
+
+      @if (cardOpen() && selectedJourney(); as j) {
+        @if (mobile()) {
+          <div class="sheet-backdrop" (click)="closeCard()"></div>
+        }
+        <app-member-card
+          class="stage__card"
+          [journey]="j"
+          [reviewedAt]="v.data.reviewedAt"
+          [index]="selectedIndex()"
+          [total]="v.journeys.length"
+          [discovered]="collection.has(j.member.id)"
+          (close)="closeCard()"
+          (discover)="collection.discover($event)"
+          (shareMember)="openShare($event)"
+        />
+      }
+    } @else {
+      <div class="loading">
+        <span class="loading__tree">🎄</span>
+        <p>Preparando el mapa navideño…</p>
+      </div>
+    }
+  </section>
+
+  @if (view(); as v) {
+    <section class="below container">
+      <!-- Tarjetas coleccionables -->
+      <div class="collection">
+        <div class="collection__head">
+          <h2>Tus tarjetas navideñas</h2>
+          <span class="collection__count">{{ collection.total() }} / {{ v.journeys.length }} descubiertas</span>
+        </div>
+        <p class="collection__hint">Toca a cada integrante en el mapa y descubre su mensaje navideño 🎁</p>
+        <ul class="collection__grid">
+          @for (j of v.journeys; track j.member.id) {
+            <li>
+              <button
+                type="button"
+                class="mini"
+                [class.mini--found]="collection.has(j.member.id)"
+                [style.--c]="j.member.color"
+                (click)="select(j.member.id)"
+              >
+                <app-member-bust class="mini__bust" [member]="j.member" />
+                <span>{{ collection.has(j.member.id) ? j.member.name : '?' }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+        @if (collection.total() === v.journeys.length) {
+          <p class="collection__done">✨ ¡Completaste la colección! Compártela con tus amigos ARMY 💜</p>
+        }
+      </div>
+
+      <!-- Transparencia de los datos -->
+      <div class="about">
+        <h2>¿De dónde salen las ubicaciones?</h2>
+        <p>
+          El mapa muestra la <b>última aparición pública verificable</b> de cada integrante y la ciudad anterior, según
+          conciertos, eventos y notas de prensa. <b>No es seguimiento en tiempo real ni GPS</b>: los datos se revisan a mano
+          (última revisión: {{ reviewed() }}) y cada tarjeta enlaza sus fuentes. Los puntos pequeños son las ciudades ya
+          visitadas por la {{ v.data.tour.name }}
+          (<a [href]="v.data.tour.source.url" target="_blank" rel="noopener noreferrer">fuente</a>)@if (v.data.tour.next) {; la línea punteada
+          dorada es la próxima parada <b>anunciada</b>, no una ubicación confirmada}.
+        </p>
+        <p class="about__note">
+          Los mensajes navideños son textos creativos de BTSpastelito, no declaraciones reales de los integrantes.
+        </p>
+        <p><a routerLink="/arbol-de-deseos">✨ Cuelga tu deseo en el Árbol de deseos ARMY →</a></p>
+
+        <details class="credits">
+          <summary>Créditos de fotos y mapa</summary>
+          <ul>
+            @if (v.data.photoNote) {
+              <li>{{ v.data.photoNote }}</li>
+            }
+            @for (m of v.data.members; track m.id) {
+              @if (m.photoCredit; as c) {
+                <li>
+                  {{ m.name }}: foto de
+                  <a [href]="c.sourceUrl" target="_blank" rel="noopener noreferrer">{{ c.author }}</a>,
+                  <a [href]="c.licenseUrl" target="_blank" rel="noopener noreferrer">{{ c.license }}</a> (recortada).
+                </li>
+              }
+            }
+            <li>Mapa: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> (dominio público).</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  }
+
+  @if (shareOpen() && view() && world()) {
+    <app-share-sheet [view]="view()!" [world]="world()!" [memberId]="shareMemberId()" (close)="shareOpen.set(false)" />
+  }
+</div>

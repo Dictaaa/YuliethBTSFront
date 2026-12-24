@@ -117,3 +117,13 @@ a {
   .reveal { opacity: 1; }
   .reveal--visible { animation: none !important; }
 }
+// BTS Christmas Tracker: en celular la tarjeta abierta ocupa la parte baja, el botón de música se aparta
+@media (max-width: 900px) {
+  body.tracker-sheet-open app-christmas-player { display: none; }
+}
+
+// Ventanas modales abiertas (core/utils/overlay.ts): la barra y la música pasan detrás del fondo
+body.overlay-open {
+  .nav { z-index: 0; }
+  app-christmas-player { display: none; }
+}

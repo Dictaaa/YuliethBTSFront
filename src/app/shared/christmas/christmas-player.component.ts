@@ -1,4 +1,5 @@
 import { Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ChristmasMusicService } from '../../core/services/christmas-music.service';
 import { daysToChristmasEve } from '../../core/utils/season';
 
@@ -6,6 +7,7 @@ import { daysToChristmasEve } from '../../core/utils/season';
 @Component({
   selector: 'app-christmas-player',
   standalone: true,
+  imports: [RouterLink],
   template: `
     @if (open()) {
       <section class="panel" role="dialog" aria-label="Música navideña">
@@ -14,6 +16,8 @@ import { daysToChristmasEve } from '../../core/utils/season';
           <button class="icon" (click)="open.set(false)" aria-label="Cerrar">✕</button>
         </header>
         <p class="panel__count">{{ countdown() }}</p>
+        <a class="panel__tracker" routerLink="/christmas-tracker" (click)="open.set(false)">🗺️ Abrir el BTS Christmas Tracker →</a>
+        <a class="panel__tracker" routerLink="/arbol-de-deseos" (click)="open.set(false)">✨ Colgar un deseo en el árbol ARMY →</a>
 
         <div class="now">
           <img [src]="music.current().cover" alt="" />
@@ -124,6 +128,17 @@ import { daysToChristmasEve } from '../../core/utils/season';
 
       .panel__head { display: flex; justify-content: space-between; align-items: center; font-family: 'Fredoka', sans-serif; font-size: 1.1rem; }
       .panel__count { margin: 0.25rem 0 0.8rem; font-size: 0.9rem; font-weight: 700; color: #c1121f; }
+      .panel__tracker {
+        display: block;
+        margin: -0.4rem 0 0.8rem;
+        padding: 0.5rem 0.7rem;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, #2a1a63, #6c3acd);
+      }
+      .panel__tracker:hover { filter: brightness(1.15); }
       .panel__foot { margin-top: 0.6rem; font-size: 0.78rem; color: rgba(33, 21, 47, 0.7); }
       .panel__foot a { font-weight: 700; }
 

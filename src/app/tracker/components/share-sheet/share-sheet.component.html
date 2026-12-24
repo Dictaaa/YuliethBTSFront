@@ -1,0 +1,50 @@
+<div class="backdrop" (click)="close.emit()"></div>
+
+<section class="sheet" role="dialog" aria-modal="true" aria-label="Compartir mi BTS Christmas">
+  <header class="sheet__head">
+    <h2>Compartir mi BTS Christmas 🎁</h2>
+    <button type="button" class="close" (click)="close.emit()" aria-label="Cerrar">✕</button>
+  </header>
+
+  <div class="formats" role="tablist" aria-label="Formato de la imagen">
+    <button type="button" role="tab" [attr.aria-selected]="format() === 'story'" [class.on]="format() === 'story'" (click)="format.set('story')">
+      Historia 9:16
+    </button>
+    <button type="button" role="tab" [attr.aria-selected]="format() === 'post'" [class.on]="format() === 'post'" (click)="format.set('post')">
+      Publicación 4:5
+    </button>
+  </div>
+
+  <div class="preview" [class.preview--post]="format() === 'post'">
+    @if (preview(); as src) {
+      <img [src]="src" alt="Vista previa de la imagen para compartir" [class.dim]="busy()" />
+    }
+    @if (busy()) {
+      <span class="spinner" aria-label="Creando imagen"></span>
+    }
+    @if (error()) {
+      <p class="err">No se pudo crear la imagen. Igual puedes compartir el enlace 💜</p>
+    }
+  </div>
+
+  <div class="main-actions">
+    @if (native) {
+      <button type="button" class="btn btn--primary" [disabled]="busy()" (click)="shareImage()">📤 Compartir imagen</button>
+    }
+    <button type="button" class="btn" [class.btn--primary]="!native" [disabled]="busy() || !blob()" (click)="download()">⬇️ Descargar imagen</button>
+  </div>
+
+  <p class="label">O comparte el enlace</p>
+  <div class="socials">
+    @for (l of links(); track l.id) {
+      <a class="social social--{{ l.id }}" [href]="l.href" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>
+    }
+    <button type="button" class="social social--copy" (click)="copyLink()">🔗 Copiar</button>
+  </div>
+
+  <p class="hint">Para Instagram: descarga la imagen y súbela a tu historia 📸</p>
+
+  @if (toast()) {
+    <div class="toast" role="status">{{ toast() }}</div>
+  }
+</section>

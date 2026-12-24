@@ -1,0 +1,74 @@
+<div class="backdrop" (click)="close.emit()"></div>
+
+<form class="sheet" role="dialog" aria-modal="true" aria-labelledby="wf-title" (submit)="$event.preventDefault(); send()">
+  <header class="sheet__head">
+    <h2 id="wf-title">Colgar mi deseo ✨</h2>
+    <button type="button" class="close" (click)="close.emit()" aria-label="Cerrar">✕</button>
+  </header>
+
+  <label class="field">
+    <span class="field__label">Tu deseo navideño</span>
+    <textarea
+      rows="3"
+      [maxLength]="limits.message"
+      [value]="message()"
+      (input)="setMessage($event)"
+      placeholder="Escribe algo bonito para esta Navidad…"
+      required
+    ></textarea>
+    <span class="field__count" [class.field__count--low]="left() < 15">{{ left() }}</span>
+  </label>
+
+  <div class="ideas" aria-label="Ideas">
+    @for (s of suggestions; track s) {
+      <button type="button" class="idea" (click)="message.set(s)">{{ s }}</button>
+    }
+  </div>
+
+  <label class="field">
+    <span class="field__label">Tu nombre o apodo <small>(opcional)</small></span>
+    <input type="text" [maxLength]="limits.name" [value]="name()" (input)="setName($event)" placeholder="Ej.: Yuli 💜" autocomplete="nickname" />
+  </label>
+
+  <fieldset class="colors">
+    <legend class="field__label">Color de tu esfera</legend>
+    <div class="colors__list">
+      @for (o of ornaments; track o.name; let i = $index) {
+        <button
+          type="button"
+          class="swatch"
+          [class.swatch--on]="ornament() === i"
+          [style.--c]="o.base"
+          [attr.aria-pressed]="ornament() === i"
+          [attr.aria-label]="o.name"
+          (click)="ornament.set(i)"
+        ></button>
+      }
+    </div>
+  </fieldset>
+
+  <app-photo-cropper (changed)="photoChanged($event)" />
+
+  @if (hasPhoto()) {
+    <label class="consent">
+      <input type="checkbox" [checked]="consent()" (change)="setConsent($event)" />
+      <span>
+        Es mi foto y acepto que se muestre en el árbol. Si soy menor de edad, tengo permiso de un adulto.
+        <small>Las fotos se revisan antes de publicarse; mientras tanto, tu esfera se ve sin foto.</small>
+      </span>
+    </label>
+  }
+
+  @if (error()) {
+    <p class="err" role="alert">{{ error() }}</p>
+  }
+
+  <button type="submit" class="send" [disabled]="!canSend()">
+    @if (busy()) {
+      <span class="spinner" aria-hidden="true"></span> Colgando tu deseo…
+    } @else {
+      🎄 Colgar en el árbol
+    }
+  </button>
+  <p class="fine">Solo puedes colgar un deseo por dispositivo. Los textos pasan por un filtro para mantener el árbol bonito.</p>
+</form>

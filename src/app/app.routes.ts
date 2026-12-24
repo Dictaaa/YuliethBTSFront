@@ -87,5 +87,24 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./games/pages/game-runner/game-runner.component').then((m) => m.GameRunnerComponent),
   },
+  {
+    path: 'christmas-tracker',
+    title: 'BTS Christmas Tracker 🎄💜',
+    loadComponent: () =>
+      import('./tracker/pages/tracker-page/tracker-page.component').then((m) => m.TrackerPageComponent),
+  },
+  {
+    // Enlace directo a un integrante (para compartir)
+    path: 'christmas-tracker/:member',
+    title: 'BTS Christmas Tracker 🎄💜',
+    loadComponent: () =>
+      import('./tracker/pages/tracker-page/tracker-page.component').then((m) => m.TrackerPageComponent),
+  },
+  {
+    path: 'arbol-de-deseos',
+    title: 'Árbol de deseos ARMY 🎄💜',
+    loadComponent: () =>
+      import('./wishes/pages/wish-tree-page/wish-tree-page.component').then((m) => m.WishTreePageComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

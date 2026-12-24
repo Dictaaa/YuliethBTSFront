@@ -1,0 +1,90 @@
+<article class="card" [class.card--flipped]="flipped()" [style.--c]="m().color" role="dialog" [attr.aria-label]="'Información de ' + m().name">
+  <div class="card__inner">
+    <!-- Frente: información -->
+    <section class="face face--front" [attr.aria-hidden]="flipped()">
+      <button type="button" class="close" (click)="close.emit()" aria-label="Cerrar">✕</button>
+
+      <header class="head">
+        <app-member-bust class="head__bust" [member]="m()" [eager]="true" />
+        <div class="head__text">
+          <h2>{{ m().name }} <span>{{ m().hangul }}</span></h2>
+          @if (journey().recent) {
+            <span class="badge badge--ok">● Aparición reciente</span>
+          } @else {
+            <span class="badge badge--old">● Última ubicación pública conocida</span>
+          }
+        </div>
+      </header>
+
+      <div class="stop stop--latest">
+        <small>📍 Última aparición pública</small>
+        <strong>{{ latest().city.name }}, {{ latest().city.country }}</strong>
+        <span>{{ dates(latest()) }}</span>
+        <ul class="events">
+          @for (e of latest().events; track e.id) {
+            <li>
+              <b>{{ kind(e) }}</b> · {{ e.title }}
+              @if (e.venue) { <span class="muted"> · {{ e.venue }}</span> }
+              <span class="muted"> · {{ eventDates(e) }}</span>
+              <em class="status" [class.status--reported]="e.status === 'reported'">
+                {{ e.status === 'verified' ? '✔ Verificado' : 'Reportado por medios' }}
+              </em>
+              @if (e.note) { <span class="note">{{ e.note }}</span> }
+            </li>
+          }
+        </ul>
+      </div>
+
+      @if (previous(); as p) {
+        <div class="stop">
+          <small>◦ Ciudad anterior</small>
+          <strong>{{ p.city.name }}, {{ p.city.country }}</strong>
+          <span>{{ dates(p) }} · {{ kind(p.event) }}</span>
+        </div>
+      }
+
+      <div class="meta">
+        <p>
+          <b>Fuentes:</b>
+          @for (s of sources(); track s.url; let last = $last) {
+            <a [href]="s.url" target="_blank" rel="noopener noreferrer">{{ s.name }}</a>{{ last ? '' : ' · ' }}
+          }
+        </p>
+        <p>
+          <b>Estado:</b> datos revisados el {{ reviewed() }}.
+          @if (!journey().recent) { No hay apariciones públicas más recientes registradas. }
+          No es seguimiento en tiempo real.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn--gift" (click)="reveal()">
+          🎁 {{ discovered() ? 'Ver su mensaje navideño' : 'Descubrir mensaje navideño' }}
+        </button>
+        <button type="button" class="btn btn--ghost" (click)="shareMember.emit(m().id)">Compartir 💜</button>
+      </div>
+
+      @if (m().photoCredit; as c) {
+        <p class="credit">
+          Foto: <a [href]="c.sourceUrl" target="_blank" rel="noopener noreferrer">{{ c.author }}</a> ·
+          <a [href]="c.licenseUrl" target="_blank" rel="noopener noreferrer">{{ c.license }}</a>, recortada
+        </p>
+      }
+    </section>
+
+    <!-- Reverso: tarjeta coleccionable -->
+    <section class="face face--back" [attr.aria-hidden]="!flipped()">
+      <button type="button" class="close" (click)="close.emit()" aria-label="Cerrar">✕</button>
+      <div class="collect">
+        <span class="collect__num">Tarjeta {{ index() + 1 }} / {{ total() }}</span>
+        <app-member-bust class="collect__bust" [member]="m()" />
+        <h3>Feliz Navidad · {{ m().name }}</h3>
+        <blockquote>{{ m().message }}</blockquote>
+        <p class="collect__note">
+          ✨ Mensaje creativo de BTSpastelito inspirado en {{ m().name }}. No es una declaración real del integrante.
+        </p>
+        <button type="button" class="btn btn--ghost" (click)="flipped.set(false)">← Volver a su recorrido</button>
+      </div>
+    </section>
+  </div>
+</article>

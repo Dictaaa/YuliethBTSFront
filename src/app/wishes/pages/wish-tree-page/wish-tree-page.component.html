@@ -1,0 +1,68 @@
+<div class="page">
+  <div class="snow" aria-hidden="true">
+    @for (f of flakes; track $index) {
+      <i [style.left.%]="f.left" [style.width.px]="f.size" [style.height.px]="f.size" [style.animation-duration.s]="f.dur" [style.animation-delay.s]="f.delay"></i>
+    }
+  </div>
+
+  <header class="head container">
+    <p class="head__kicker">🎄 Navidad 2026 · BTSpastelito</p>
+    <h1>Árbol de deseos ARMY</h1>
+    <p class="head__sub">Escribe tu deseo navideño y cuélgalo en el árbol junto al de miles de ARMY 💜</p>
+
+    <div class="head__row">
+      @if (wishes.state() === 'ready') {
+        <p class="count"><b>{{ total() }}</b> {{ total() === 1 ? 'deseo colgado' : 'deseos colgados' }}</p>
+      }
+      @if (wishes.state() !== 'unavailable') {
+        <button type="button" class="cta" [disabled]="wishes.state() !== 'ready'" (click)="openForm()">
+          {{ wishes.mine() ? '💜 Ver mi deseo' : '✨ Colgar mi deseo' }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <section class="stage container">
+    <div class="tree-wrap" [class.tree-wrap--loading]="wishes.state() === 'loading'">
+      <app-wish-tree [items]="items()" [selectedId]="selected()?.id ?? null" (pick)="selected.set($event)" />
+
+      @if (wishes.state() === 'loading') {
+        <p class="overlay">Colgando las esferas…</p>
+      } @else if (wishes.state() === 'unavailable') {
+        <p class="overlay overlay--card">
+          El árbol no está disponible en este momento.<br />
+          <small>Vuelve en un ratito 💜</small>
+        </p>
+      } @else if (!items().length) {
+        <button type="button" class="overlay overlay--card overlay--cta" (click)="openForm()">
+          ¡Sé la primera ARMY en colgar un deseo! ✨
+        </button>
+      }
+    </div>
+
+    <aside class="info">
+      <h2>¿Cómo funciona?</h2>
+      <ol>
+        <li><b>Escribe tu deseo</b> (hasta 120 caracteres) y, si quieres, tu nombre o apodo.</li>
+        <li><b>Elige el color</b> de tu esfera.</li>
+        <li><b>Añade tu foto</b> si quieres: te ponemos un gorro navideño y queda dentro de tu esfera.</li>
+        <li>Toca cualquier esfera del árbol para leer el deseo de otra ARMY.</li>
+      </ol>
+      <p class="info__note">
+        Un deseo por dispositivo. Los textos pasan por un filtro automático y <b>las fotos se revisan antes de
+        mostrarse</b>. Puedes quitar tu deseo cuando quieras desde tu esfera.
+      </p>
+      <a routerLink="/christmas-tracker" class="info__link">🗺️ Ver el BTS Christmas Tracker →</a>
+    </aside>
+  </section>
+
+  @if (formOpen()) {
+    <app-wish-form (close)="formOpen.set(false)" (done)="onDone($event)" />
+  }
+  @if (selected(); as w) {
+    <app-wish-detail [wish]="w" (close)="selected.set(null)" />
+  }
+  @if (toast()) {
+    <p class="toast" role="status">{{ toast() }}</p>
+  }
+</div>

@@ -1,0 +1,198 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 35, 69, 0.3);
+  animation: fade 0.25s both;
+}
+
+.sheet {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100svh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.2rem 1.3rem 1rem;
+  border-radius: 24px;
+  color: #2b2345;
+  background: #fff;
+  border: 1px solid #e9e3f6;
+  box-shadow: 0 30px 80px rgba(60, 40, 110, 0.22);
+  display: grid;
+  gap: 0.9rem;
+  animation: up 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes up { from { opacity: 0; transform: translateY(20px) scale(0.98); } }
+
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; }
+}
+
+.close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  color: #5d5580;
+  background: #f3f0fa;
+  cursor: pointer;
+  &:hover { background: #e9e3f6; }
+}
+
+.field {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+
+  textarea, input {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #ddd2f3;
+    border-radius: 14px;
+    font: inherit;
+    color: inherit;
+    background: #fcfbff;
+    resize: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus { outline: none; border-color: #8b6fd6; box-shadow: 0 0 0 3px rgba(139, 111, 214, 0.15); }
+  }
+}
+
+.field__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4a4266;
+  small { font-weight: 400; color: #8a83a8; }
+}
+
+.field__count {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.5rem;
+  font-size: 0.75rem;
+  color: #a7a0c0;
+  &--low { color: #c94a5e; }
+}
+
+.ideas {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-top: -0.4rem;
+  &::-webkit-scrollbar { display: none; }
+}
+.idea {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #e3dcf3;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.78rem;
+  color: #5b4a96;
+  background: #faf8ff;
+  cursor: pointer;
+  &:hover { background: #f3effc; }
+}
+
+.colors {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.colors__list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--c) 40%);
+  box-shadow: 0 0 0 1px #e3dcf3;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  &:hover { transform: scale(1.08); }
+  &--on { box-shadow: 0 0 0 2px #8b6fd6; transform: scale(1.1); }
+}
+
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.8rem;
+  border-radius: 14px;
+  background: #faf8ff;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #4a4266;
+  cursor: pointer;
+
+  input { margin-top: 0.2rem; accent-color: #8b6fd6; width: 18px; height: 18px; flex-shrink: 0; }
+  small { display: block; margin-top: 0.2rem; color: #8a83a8; }
+}
+
+.err {
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: #a23447;
+  background: #fdecef;
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-radius: 16px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  background: #8b6fd6;
+  box-shadow: 0 8px 20px rgba(139, 111, 214, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+
+  &:hover:not(:disabled) { transform: translateY(-2px); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.fine { font-size: 0.75rem; color: #9a93b5; text-align: center; }
+
+@media (max-width: 600px) {
+  :host { place-items: end center; padding: 0; }
+  .sheet { border-radius: 24px 24px 0 0; max-height: 92svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .sheet { animation: none; }
+}

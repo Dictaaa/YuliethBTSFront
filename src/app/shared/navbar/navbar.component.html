@@ -26,6 +26,9 @@
           >{{ l.label }}</a
         >
       }
+      @if (xmas) {
+        <a routerLink="/christmas-tracker" routerLinkActive="active" class="nav__xmas" (click)="close()">🎄 Tracker</a>
+      }
       <a routerLink="/para-yulieth" class="nav__love" (click)="close()">Para ti 💌</a>
     </nav>
   </div>

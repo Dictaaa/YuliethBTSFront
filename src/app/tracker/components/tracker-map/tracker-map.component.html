@@ -1,0 +1,156 @@
+<div
+  class="map"
+  [class.map--focus]="selectedId()"
+  [class.map--motion]="motion"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp($event)"
+  (pointercancel)="onPointerUp($event)"
+  (dblclick)="onDblClick($event)"
+  (click)="pickedStop.set(null)"
+>
+
+  <!-- Mapa: el SVG se dibuja con la vista "committed"; durante gestos se mueve con CSS -->
+  <div #stage class="stage" [style.transform]="stageTransform()">
+    <svg class="svg" [attr.width]="W()" [attr.height]="H()" role="img" aria-label="Mapa mundial con los recorridos de BTS">
+      <defs>
+        <linearGradient id="trk-land" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#efeafa" />
+          <stop offset="1" stop-color="#e7e0f5" />
+        </linearGradient>
+        <radialGradient id="trk-dot">
+          <stop offset="0" stop-color="#c9b9ef" />
+          <stop offset="1" stop-color="#c9b9ef" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g [attr.transform]="svgTransform()">
+        <path class="graticule" [attr.d]="graticule" />
+        <path class="land-glow" [attr.d]="world().land" />
+        <path class="land" [attr.d]="world().land" fill="url(#trk-land)" />
+        <path class="borders" [attr.d]="world().borders" />
+
+        <!-- Ciudades de la gira ARIRANG 2026 -->
+        @for (t of tourDots(); track t.cityId) {
+          <g class="tour" (click)="pickStop(t, $event)">
+            <circle class="tour__halo" [attr.cx]="t.p.x" [attr.cy]="t.p.y" [attr.r]="9 * unit()" fill="url(#trk-dot)" />
+            <circle class="tour__dot" [attr.cx]="t.p.x" [attr.cy]="t.p.y" [attr.r]="2.6 * unit()" />
+            <circle class="hit" [attr.cx]="t.p.x" [attr.cy]="t.p.y" [attr.r]="14 * unit()" />
+            <title>{{ t.city.name }}, {{ t.city.country }} · {{ t.label }}</title>
+          </g>
+        }
+
+        <!-- Próxima parada anunciada (no es una ubicación confirmada) -->
+        @if (nextStop(); as n) {
+          <path class="next-route" [attr.d]="n.d" />
+          <circle class="next-dot" [attr.cx]="n.p.x" [attr.cy]="n.p.y" [attr.r]="5 * unit()" />
+        }
+
+        <!-- Recorridos: anterior → más reciente -->
+        @for (r of routes(); track r.id) {
+          <g class="route" [class.route--on]="selectedId() === r.id" [class.route--off]="selectedId() && selectedId() !== r.id" [style.--c]="r.color">
+            <path class="route__glow" [attr.d]="r.d" />
+            <path class="route__line" [attr.d]="r.d" />
+            <path class="route__flow" [attr.d]="r.d" />
+            @if (motion) {
+              @for (k of [0, 1, 2]; track k) {
+                <circle class="route__spark" [attr.r]="(2.6 - k * 0.6) * unit()">
+                  <animateMotion [attr.path]="r.d" dur="2.6s" [attr.begin]="(k * 0.22) + 's'" repeatCount="indefinite" calcMode="linear" />
+                </circle>
+              }
+            }
+          </g>
+        }
+
+        <!-- Ciudades de los recorridos -->
+        @for (c of journeyCities(); track c.id) {
+          <g class="city" [class.city--latest]="c.latest">
+            @if (c.latest) {
+              <circle class="city__pulse" [attr.cx]="c.p.x" [attr.cy]="c.p.y" [attr.r]="10 * unit()" />
+            }
+            <circle class="city__ring" [attr.cx]="c.p.x" [attr.cy]="c.p.y" [attr.r]="(c.latest ? 6 : 4.5) * unit()" />
+            <circle class="city__dot" [attr.cx]="c.p.x" [attr.cy]="c.p.y" [attr.r]="(c.latest ? 3.2 : 2.4) * unit()" />
+          </g>
+        }
+      </g>
+    </svg>
+  </div>
+
+  <!-- Hilos de luz entre cada foto y su ciudad -->
+  <svg class="leaders" [attr.width]="W()" [attr.height]="H()" aria-hidden="true">
+    @for (m of markers(); track m.j.member.id) {
+      <line
+        [attr.x1]="m.cx" [attr.y1]="m.cy" [attr.x2]="m.x" [attr.y2]="m.y"
+        [style.stroke]="m.j.member.color"
+        [class.off]="selectedId() && selectedId() !== m.j.member.id"
+      />
+    }
+  </svg>
+
+  <!-- Nombres de las ciudades -->
+  @for (c of cityLabels(); track c.id) {
+    <div class="city-label" [class.city-label--latest]="c.latest" [style.transform]="'translate3d(' + c.x + 'px,' + c.y + 'px,0)'">
+      <span>{{ c.latest ? '📍' : '◦' }} {{ c.city.name }}</span>
+      <small>{{ c.latest ? 'Más reciente' : 'Anterior' }} · {{ c.dateLabel }}</small>
+    </div>
+  }
+
+  <!-- Los siete, flotando sobre su ubicación -->
+  @for (m of markers(); track m.j.member.id) {
+    <button
+      type="button"
+      class="marker"
+      [class.marker--on]="selectedId() === m.j.member.id"
+      [class.marker--off]="selectedId() && selectedId() !== m.j.member.id"
+      [style.--c]="m.j.member.color"
+      [style.width.px]="markerW()"
+      [style.transform]="'translate3d(' + m.x + 'px,' + m.y + 'px,0)'"
+      [style.z-index]="selectedId() === m.j.member.id ? 30 : 10 + m.i"
+      [attr.aria-label]="m.j.member.name + ': última aparición pública en ' + m.j.latest.city.name"
+      (click)="selectMember(m.j.member.id)"
+    >
+      <span class="marker__in" [style.animation-delay.ms]="200 + m.i * 140">
+        <span class="marker__float" [style.animation-duration.s]="3.4 + (m.i % 3) * 0.7" [style.animation-delay.s]="-m.i * 0.6">
+          <span class="marker__sway" [style.animation-duration.s]="4.6 + (m.i % 4) * 0.55" [style.animation-delay.s]="-m.i * 0.9">
+            <app-member-bust [member]="m.j.member" [eager]="true" />
+          </span>
+        </span>
+        <span class="marker__name">{{ m.j.member.name }}</span>
+      </span>
+    </button>
+  }
+
+  <!-- Nieve sobre el mapa -->
+  @if (motion) {
+    <div class="snow" aria-hidden="true">
+      @for (f of flakes; track $index) {
+        <i
+          [style.left.%]="f.left"
+          [style.width.px]="f.size"
+          [style.height.px]="f.size"
+          [style.opacity]="f.opacity"
+          [style.animation-duration.s]="f.duration"
+          [style.animation-delay.s]="f.delay"
+          [style.--drift]="f.drift + 'px'"
+        ></i>
+      }
+    </div>
+  }
+
+  <!-- Parada de la gira seleccionada -->
+  @if (pickedStop(); as t) {
+    @if (stopPos(); as p) {
+      <div class="stop-chip" [style.transform]="'translate3d(' + p.x + 'px,' + p.y + 'px,0)'" (click)="$event.stopPropagation()">
+        <b>{{ t.city.name }}, {{ t.city.country }}</b>
+        <small>{{ t.venue }} · {{ t.label }}</small>
+        <small class="muted">Gira ARIRANG 2026 · ya realizada</small>
+      </div>
+    }
+  }
+
+  <div class="controls" (pointerdown)="$event.stopPropagation()" (dblclick)="$event.stopPropagation()">
+    <button type="button" (click)="zoomButton(1.6)" aria-label="Acercar">+</button>
+    <button type="button" (click)="zoomButton(1 / 1.6)" aria-label="Alejar">−</button>
+    <button type="button" (click)="selectedId() ? focusSelected() : resetView()" aria-label="Centrar" title="Centrar">◎</button>
+  </div>
+</div>
