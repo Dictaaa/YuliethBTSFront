@@ -1,0 +1,170 @@
+{
+  "reviewedAt": "2026-12-24",
+  "recentDays": 21,
+  "photoNote": "Caras navideñas: imagen proporcionada por BTSpastelito, recortada para el mapa.",
+  "howToUpdate": "Para actualizar: agrega un objeto en 'events' (con ciudad, fechas, integrantes y al menos una fuente pública) y cambia 'reviewedAt'. Si la ciudad es nueva, agrégala en 'cities' con su latitud y longitud. No agregues nada sin fuente pública verificable.",
+
+  "members": [
+    {
+      "id": "rm", "name": "RM", "hangul": "알엠", "color": "#9b8cff", "photo": "assets/tracker/members/rm-navidad.webp",
+      "message": "Que esta Navidad tengas tiempo para leer algo bonito, mirar el cielo y recordar lo lejos que has llegado."
+    },
+    {
+      "id": "jin", "name": "Jin", "hangul": "진", "color": "#ff8fc7", "photo": "assets/tracker/members/jin-navidad.webp",
+      "message": "Esta Navidad: mucha comida rica, risas fuertes y un chiste malo de regalo. ¡Ríete, que es gratis!"
+    },
+    {
+      "id": "suga", "name": "SUGA", "hangul": "슈가", "color": "#7fd1ff", "photo": "assets/tracker/members/suga-navidad.webp",
+      "message": "Descansar también es avanzar. Que estas fiestas te den calma, buena música y una siesta larga."
+    },
+    {
+      "id": "jhope", "name": "j-hope", "hangul": "제이홉", "color": "#ffc46b", "photo": "assets/tracker/members/jhope-navidad.webp",
+      "message": "Que tu Navidad brille tanto como tu sonrisa. ¡Pon tu canción favorita y baila como si nadie mirara!"
+    },
+    {
+      "id": "jimin", "name": "Jimin", "hangul": "지민", "color": "#f4a6ff", "photo": "assets/tracker/members/jimin-navidad.webp",
+      "message": "Abraza fuerte a quien quieres y no olvides abrazarte a ti también. Mereces todo el cariño del mundo."
+    },
+    {
+      "id": "v", "name": "V", "hangul": "뷔", "color": "#8ff0cf", "photo": "assets/tracker/members/v-navidad.webp",
+      "message": "Una noche tranquila, luces suaves y un villancico de fondo. Que tu Navidad se sienta como una canción de jazz."
+    },
+    {
+      "id": "jungkook", "name": "Jungkook", "hangul": "정국", "color": "#b79bff", "photo": "assets/tracker/members/jungkook-navidad.webp",
+      "message": "Que el próximo año te encuentre con más sueños cumplidos que deseos pendientes. ¡Vamos con todo!"
+    }
+  ],
+
+  "cities": {
+    "goyang": { "name": "Goyang", "country": "Corea del Sur", "lat": 37.6584, "lon": 126.8320 },
+    "tokyo": { "name": "Tokio", "country": "Japón", "lat": 35.7056, "lon": 139.7519 },
+    "tampa": { "name": "Tampa", "country": "Estados Unidos", "lat": 27.9759, "lon": -82.5033 },
+    "elpaso": { "name": "El Paso", "country": "Estados Unidos", "lat": 31.7735, "lon": -106.5085 },
+    "mexico": { "name": "Ciudad de México", "country": "México", "lat": 19.4052, "lon": -99.0975 },
+    "stanford": { "name": "Stanford", "country": "Estados Unidos", "lat": 37.4346, "lon": -122.1609 },
+    "lasvegas": { "name": "Las Vegas", "country": "Estados Unidos", "lat": 36.0909, "lon": -115.1833 },
+    "busan": { "name": "Busan", "country": "Corea del Sur", "lat": 35.1900, "lon": 129.0587 },
+    "madrid": { "name": "Madrid", "country": "España", "lat": 40.4362, "lon": -3.5995 },
+    "brussels": { "name": "Bruselas", "country": "Bélgica", "lat": 50.8955, "lon": 4.3343 },
+    "london": { "name": "Londres", "country": "Reino Unido", "lat": 51.6043, "lon": -0.0664 },
+    "munich": { "name": "Múnich", "country": "Alemania", "lat": 48.2188, "lon": 11.6247 },
+    "paris": { "name": "París (Saint-Denis)", "country": "Francia", "lat": 48.9245, "lon": 2.3602 },
+    "newjersey": { "name": "Nueva Jersey", "country": "Estados Unidos", "lat": 40.8135, "lon": -74.0745 },
+    "foxborough": { "name": "Foxborough", "country": "Estados Unidos", "lat": 42.0909, "lon": -71.2643 },
+    "baltimore": { "name": "Baltimore", "country": "Estados Unidos", "lat": 39.2780, "lon": -76.6227 },
+    "arlington": { "name": "Arlington", "country": "Estados Unidos", "lat": 32.7473, "lon": -97.0945 },
+    "toronto": { "name": "Toronto", "country": "Canadá", "lat": 43.7336, "lon": -79.4677 },
+    "chicago": { "name": "Chicago", "country": "Estados Unidos", "lat": 41.8623, "lon": -87.6167 },
+    "losangeles": { "name": "Los Ángeles (Inglewood)", "country": "Estados Unidos", "lat": 33.9535, "lon": -118.3392 },
+    "bogota": { "name": "Bogotá", "country": "Colombia", "lat": 4.6459, "lon": -74.0775 },
+    "lima": { "name": "Lima", "country": "Perú", "lat": -12.0560, "lon": -77.0844 },
+    "santiago": { "name": "Santiago", "country": "Chile", "lat": -33.4645, "lon": -70.6106 },
+    "laplata": { "name": "La Plata", "country": "Argentina", "lat": -34.9137, "lon": -57.9894 },
+    "saopaulo": { "name": "São Paulo", "country": "Brasil", "lat": -23.6001, "lon": -46.7203 },
+    "kaohsiung": { "name": "Kaohsiung", "country": "Taiwán", "lat": 22.7052, "lon": 120.2954 },
+    "bangkok": { "name": "Bangkok", "country": "Tailandia", "lat": 13.7553, "lon": 100.6223 },
+    "kualalumpur": { "name": "Kuala Lumpur", "country": "Malasia", "lat": 3.0546, "lon": 101.6914 },
+    "singapore": { "name": "Singapur", "country": "Singapur", "lat": 1.3040, "lon": 103.8746 },
+    "jakarta": { "name": "Yakarta", "country": "Indonesia", "lat": -6.2186, "lon": 106.8018 }
+  },
+
+  "events": [
+    {
+      "id": "arirang-bangkok",
+      "kind": "concert",
+      "title": "BTS WORLD TOUR 'ARIRANG' in Bangkok",
+      "cityId": "bangkok",
+      "venue": "Rajamangala National Stadium",
+      "dates": ["2026-12-03", "2026-12-05", "2026-12-06"],
+      "members": "all",
+      "status": "verified",
+      "sources": [
+        { "name": "Wikipedia · Arirang World Tour", "url": "https://en.wikipedia.org/wiki/Arirang_World_Tour" }
+      ]
+    },
+    {
+      "id": "arirang-kuala-lumpur",
+      "kind": "concert",
+      "title": "BTS WORLD TOUR 'ARIRANG' in Kuala Lumpur",
+      "cityId": "kualalumpur",
+      "venue": "Estadio Nacional Bukit Jalil",
+      "dates": ["2026-12-12", "2026-12-13"],
+      "members": "all",
+      "status": "verified",
+      "sources": [
+        { "name": "The Rakyat Post", "url": "https://www.therakyatpost.com/news/2026/12/14/over-180000-army-laid-siege-to-bukit-jalil-for-long-awaited-bts-return-to-malaysia/" },
+        { "name": "The Vibes", "url": "https://www.thevibes.com/articles/culture/130696/bts-return-after-11-years-draws-92000-fans-to-bukit-jalil" }
+      ]
+    },
+    {
+      "id": "arirang-singapore",
+      "kind": "concert",
+      "title": "BTS WORLD TOUR 'ARIRANG' in Singapore",
+      "cityId": "singapore",
+      "venue": "National Stadium",
+      "dates": ["2026-12-17", "2026-12-19", "2026-12-20", "2026-12-22"],
+      "members": "all",
+      "status": "verified",
+      "sources": [
+        { "name": "IBTimes", "url": "https://www.ibtimes.com.au/bts-arirang-tour-singapore-national-stadium-1881045" },
+        { "name": "The Kallang", "url": "https://www.thekallang.com.sg/events/bts-world-tour-arirang-singapore" }
+      ]
+    },
+    {
+      "id": "uss-singapore",
+      "kind": "appearance",
+      "title": "Visita a Universal Studios Singapore",
+      "cityId": "singapore",
+      "venue": "Resorts World Sentosa",
+      "dates": ["2026-12-21"],
+      "members": ["jhope", "v", "jungkook"],
+      "status": "reported",
+      "sources": [
+        { "name": "MustShareNews", "url": "https://mustsharenews.com/bts-v-jungkook-j-hope-uss/" }
+      ],
+      "note": "Reportado por medios que citan a Resorts World Sentosa; sin comunicado oficial de la agencia."
+    }
+  ],
+
+  "tour": {
+    "name": "BTS WORLD TOUR 'ARIRANG' 2026",
+    "source": { "name": "Wikipedia · Arirang World Tour", "url": "https://en.wikipedia.org/wiki/Arirang_World_Tour" },
+    "stops": [
+      { "cityId": "goyang", "venue": "Goyang Stadium", "dates": ["2026-04-09", "2026-04-11", "2026-04-12"] },
+      { "cityId": "tokyo", "venue": "Tokyo Dome", "dates": ["2026-04-17", "2026-04-18"] },
+      { "cityId": "tampa", "venue": "Raymond James Stadium", "dates": ["2026-04-25", "2026-04-26", "2026-04-28"] },
+      { "cityId": "elpaso", "venue": "Sun Bowl", "dates": ["2026-05-02", "2026-05-03"] },
+      { "cityId": "mexico", "venue": "Estadio GNP Seguros", "dates": ["2026-05-07", "2026-05-09", "2026-05-10"] },
+      { "cityId": "stanford", "venue": "Stanford Stadium", "dates": ["2026-05-16", "2026-05-17", "2026-05-19"] },
+      { "cityId": "lasvegas", "venue": "Allegiant Stadium", "dates": ["2026-05-23", "2026-05-24", "2026-05-27", "2026-05-28"] },
+      { "cityId": "busan", "venue": "Busan Asiad Main Stadium", "dates": ["2026-06-12", "2026-06-13"] },
+      { "cityId": "madrid", "venue": "Riyadh Air Metropolitano", "dates": ["2026-06-26", "2026-06-27"] },
+      { "cityId": "brussels", "venue": "King Baudouin Stadium", "dates": ["2026-07-01", "2026-07-02"] },
+      { "cityId": "london", "venue": "Tottenham Hotspur Stadium", "dates": ["2026-07-06", "2026-07-07"] },
+      { "cityId": "munich", "venue": "Allianz Arena", "dates": ["2026-07-11", "2026-07-12"] },
+      { "cityId": "paris", "venue": "Stade de France", "dates": ["2026-07-17", "2026-07-18"] },
+      { "cityId": "newjersey", "venue": "MetLife Stadium", "dates": ["2026-08-01", "2026-08-02"] },
+      { "cityId": "foxborough", "venue": "Gillette Stadium", "dates": ["2026-08-05", "2026-08-06"] },
+      { "cityId": "baltimore", "venue": "M&T Bank Stadium", "dates": ["2026-08-10", "2026-08-11"] },
+      { "cityId": "arlington", "venue": "AT&T Stadium", "dates": ["2026-08-15", "2026-08-16"] },
+      { "cityId": "toronto", "venue": "Rogers Stadium", "dates": ["2026-08-22", "2026-08-23"] },
+      { "cityId": "chicago", "venue": "Soldier Field", "dates": ["2026-08-27", "2026-08-28"] },
+      { "cityId": "losangeles", "venue": "SoFi Stadium", "dates": ["2026-09-01", "2026-09-02", "2026-09-05", "2026-09-06"] },
+      { "cityId": "bogota", "venue": "Estadio El Campín", "dates": ["2026-10-02", "2026-10-03"] },
+      { "cityId": "lima", "venue": "Estadio San Marcos", "dates": ["2026-10-07", "2026-10-09", "2026-10-10"] },
+      { "cityId": "santiago", "venue": "Estadio Nacional", "dates": ["2026-10-14", "2026-10-16", "2026-10-17"] },
+      { "cityId": "laplata", "venue": "Estadio Único Diego Armando Maradona", "dates": ["2026-10-21", "2026-10-23", "2026-10-24"] },
+      { "cityId": "saopaulo", "venue": "Estádio MorumBIS", "dates": ["2026-10-28", "2026-10-30", "2026-10-31"] },
+      { "cityId": "kaohsiung", "venue": "Kaohsiung National Stadium", "dates": ["2026-11-19", "2026-11-21", "2026-11-22"] },
+      { "cityId": "bangkok", "venue": "Rajamangala National Stadium", "dates": ["2026-12-03", "2026-12-05", "2026-12-06"] },
+      { "cityId": "kualalumpur", "venue": "Estadio Nacional Bukit Jalil", "dates": ["2026-12-12", "2026-12-13"] },
+      { "cityId": "singapore", "venue": "National Stadium", "dates": ["2026-12-17", "2026-12-19", "2026-12-20", "2026-12-22"] }
+    ],
+    "next": {
+      "cityId": "jakarta",
+      "venue": "Estadio Gelora Bung Karno",
+      "dates": ["2026-12-26", "2026-12-27", "2026-12-29"],
+      "source": { "name": "Wikipedia · Arirang World Tour", "url": "https://en.wikipedia.org/wiki/Arirang_World_Tour" }
+    }
+  }
+}
